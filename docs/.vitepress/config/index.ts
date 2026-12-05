@@ -18,6 +18,7 @@ const APP_GUIDES: DefaultTheme.NavItemWithLink[] = [
   { text: '个人工坊', link: '/app/workshops' },
   { text: '公开目录接口', link: '/app/catalog' },
   { text: '原生 JSAPI', link: '/app/jsapi' },
+  { text: '云待办同步 API', link: '/app/todo' },
 ]
 
 const ACCOUNT_GUIDES: DefaultTheme.NavItemWithLink[] = [
