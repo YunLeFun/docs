@@ -18,7 +18,11 @@ const APP_GUIDES: DefaultTheme.NavItemWithLink[] = [
   { text: '个人工坊', link: '/app/workshops' },
   { text: '公开目录接口', link: '/app/catalog' },
   { text: '原生 JSAPI', link: '/app/jsapi' },
-  { text: '云待办同步 API', link: '/app/todo' },
+]
+
+const APPS_DOCS: DefaultTheme.NavItemWithLink[] = [
+  { text: '产品文档概览', link: '/apps/' },
+  { text: '云待办', link: '/apps/todo' },
 ]
 
 const ACCOUNT_GUIDES: DefaultTheme.NavItemWithLink[] = [
@@ -69,6 +73,10 @@ export default defineConfig(withYunlefun({
         link: '/app/',
       },
       {
+        text: '产品文档',
+        link: '/apps/',
+      },
+      {
         text: '账号与支付',
         link: '/account/',
       },
@@ -94,6 +102,10 @@ export default defineConfig(withYunlefun({
         {
           text: '应用接入',
           items: APP_GUIDES,
+        },
+        {
+          text: '产品文档',
+          items: APPS_DOCS,
         },
         {
           text: '账号与支付',
