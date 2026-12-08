@@ -32,8 +32,19 @@
 | `POST /v1/todos/import/preview` | `todos:write` | 只读预检批量迁移记录（每批 1–50 条） |
 | `POST /v1/todos/import/apply` | `todos:write` | 同事务 lists-first 写入批量迁移记录 |
 | `GET /v1/todos/export` | `todos:read` | 导出当前账号全部存活记录的 JSON 备份快照 |
+| `GET /v1/todos/entitlements` | `todos:read` | 获取当前用户的会员状态、待办数量上限与全站共享云盘配额（支持 `?refresh=1`） |
+| `POST /v1/todos/tasks/:taskId/attachments/presign` | `todos:write` | 校验图片元信息与共享云盘余额后签发私有 COS 直传预签名 URL |
+| `POST /v1/todos/tasks/:taskId/attachments/:attachmentId/commit` | `todos:write` | 服务端核验图片魔数/SHA-256 并转存至私有路径、写回任务 `attachments` 元数据 |
+| `GET /v1/todos/attachments/:attachmentId/download-url` | `todos:read` | 获取已提交附件的短时 COS 预签名下载链接（`{ url, expiresAt }`） |
 
-完整的请求体字段校验、冲突错误码（`409 version_conflict` / `mutation_reused` / `list_not_found` / `list_not_empty`）、PostgreSQL 迁移脚本与 Docker / Cloudflare Workers 自建部署说明，均统一维护在 [YunLeFun/todo](https://github.com/YunLeFun/todo)：
+## 普通用户与云乐坊会员权益
+
+- **核心能力永久免费**：离线记录、Web / iOS / Android 多端增量同步、提醒、重复任务、桌面小组件与 JSON 导入导出对全部用户开放。
+- **待办总条数上限**：普通用户上限为 **1,000 条**（含已完成、不含已删除；删旧可释放名额，清单与分组不设限）；云乐坊会员与自建实例不限。
+- **全站共享云盘与附件**：待办文本不计入云盘容量；仅 COS 图片附件占用与云乐坊主站统一的共享云盘空间（普通用户默认 **100 MiB**、会员 **1 GiB** 起，单图 10 MiB / 每任务最多 20 张）。
+- **微软 To Do 与 Dot. 墨水屏**：普通用户免费支持 Web 端手动去重导入微软 To Do 与 Dot. 手动推送（60 秒冷却）；会员解锁微软服务端持续托管与附件转存、Dot. 变更自动推送；会员过期后绝不删除已有待办与附件。详见 [云待办会员与普通用户权益规范](https://github.com/YunLeFun/todo/blob/main/docs/membership.md) 与 [云乐坊会员方案](https://www.yunle.fun/pricing)。
+
+完整的请求体字段校验、冲突错误码（`402 task_limit_exceeded` / `quota_exceeded` / `membership_required`、`409 version_conflict` / `mutation_reused` / `list_not_found` / `list_not_empty`、`429 rate_limited`）、PostgreSQL 迁移脚本与 Docker / Cloudflare Workers 自建部署说明，均统一维护在 [YunLeFun/todo](https://github.com/YunLeFun/todo)：
 
 - [API 协议与 OpenAPI 接入指南](https://github.com/YunLeFun/todo/blob/main/docs/api.md)
 - [自建部署指南（Docker / Cloudflare Workers + D1）](https://github.com/YunLeFun/todo/blob/main/docs/self-hosting.md)
