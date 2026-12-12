@@ -36,10 +36,10 @@ features:
     details: 读取本人账户，确认计费授权、消费与会员权益边界
     link: /account/payment
     linkText: 了解计费权益
-  - title: SSO
-    details: 基于 SSO 0.6.2 的一次性授权码、PKCE 与应用会话
-    link: /account/sso
-    linkText: 查看登录协议
+  - title: 统一登录 SDK
+    details: 为 Web、iOS、macOS 和 Android 选择 SDK，配置回调与应用会话
+    link: /account/auth
+    linkText: 接入统一登录
   - title: 原生 JSAPI
     details: 探测宿主权限，适配安全区、退出入口与原生能力
     link: /app/jsapi

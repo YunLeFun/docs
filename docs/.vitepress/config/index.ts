@@ -28,6 +28,7 @@ const APPS_DOCS: DefaultTheme.NavItemWithLink[] = [
 const ACCOUNT_GUIDES: DefaultTheme.NavItemWithLink[] = [
   { text: '账号与支付概览', link: '/account/' },
   { text: '云币与会员', link: '/account/payment' },
+  { text: '统一登录 SDK', link: '/account/auth' },
   { text: 'SSO 与登录', link: '/account/sso' },
 ]
 
