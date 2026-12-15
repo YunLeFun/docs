@@ -3,6 +3,7 @@ import { getVitepressConfig } from '@yunyoujun/docs'
 import { defineConfig } from 'vitepress'
 import { groupIconMdPlugin } from 'vitepress-plugin-group-icons'
 import { withYunlefun, yunlefunMarkdown, zhThemeConfig } from 'vitepress-theme-yunlefun/config'
+import sdkSources from '../data/sdk-sources.json' with { type: 'json' }
 
 const GUIDES: DefaultTheme.NavItemWithLink[] = [
   { text: '文档定位', link: '/guide/what-is' },
@@ -32,6 +33,18 @@ const ACCOUNT_GUIDES: DefaultTheme.NavItemWithLink[] = [
   { text: 'SSO 与登录', link: '/account/sso' },
 ]
 
+const SDK_GUIDES: DefaultTheme.NavItemWithLink[] = [
+  { text: 'SDK 概览', link: '/sdk/' },
+  ...sdkSources.documents.map(doc => ({
+    text: doc.title,
+    link: doc.route,
+  })),
+]
+
+const sdkUpdatedAtByPath = new Map<string, number>(
+  sdkSources.documents.map(doc => [doc.targetPath, Date.parse(doc.updatedAt)]),
+)
+
 const vpConfig = getVitepressConfig({
   repo: 'https://github.com/YunLeFun/docs',
 })
@@ -43,20 +56,32 @@ export default defineConfig(withYunlefun({
   description: '云乐坊应用接入文档：个人工坊、公开目录、第一方 SSO、账户约定与原生 JSAPI。',
   lang: 'zh-CN',
   markdown: {
-    languages: ['js', 'jsx', 'ts', 'tsx'],
+    languages: ['js', 'jsx', 'ts', 'tsx', 'swift', 'yaml'],
     config: (md) => {
       md.use(groupIconMdPlugin)
       md.use(yunlefunMarkdown)
     },
   },
   cleanUrls: true,
+  transformPageData(pageData) {
+    const syncedUpdatedAt = sdkUpdatedAtByPath.get(pageData.relativePath)
+    if (typeof syncedUpdatedAt === 'number' && !Number.isNaN(syncedUpdatedAt))
+      pageData.lastUpdated = syncedUpdatedAt
+  },
 
   themeConfig: {
     ...vpConfig.themeConfig,
     ...zhThemeConfig,
     siteTitle: '云乐坊文档 · 预览',
 
-    editLink: { ...vpConfig.themeConfig?.editLink, text: '在 GitHub 编辑此页' },
+    editLink: {
+      pattern: ({ filePath, frontmatter }) => {
+        if (typeof frontmatter?.editLinkUrl === 'string' && frontmatter.editLinkUrl.length > 0)
+          return frontmatter.editLinkUrl
+        return `https://github.com/YunLeFun/docs/edit/main/docs/${filePath}`
+      },
+      text: '在 GitHub 编辑此页',
+    },
     logo: undefined,
     brand: { icon: 'brand-mark', hero: false },
 
@@ -80,6 +105,10 @@ export default defineConfig(withYunlefun({
       {
         text: '账号与支付',
         link: '/account/',
+      },
+      {
+        text: 'SDK',
+        link: '/sdk/',
       },
       {
         text: '应用生态',
@@ -111,6 +140,10 @@ export default defineConfig(withYunlefun({
         {
           text: '账号与支付',
           items: ACCOUNT_GUIDES,
+        },
+        {
+          text: 'SDK',
+          items: SDK_GUIDES,
         },
         {
           text: '站点',

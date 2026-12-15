@@ -1,0 +1,114 @@
+name: Sync SDK Docs
+
+on:
+  repository_dispatch:
+    types:
+      - ylf-docs-updated
+  schedule:
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Optional 40-character YunLeFun/ylf commit SHA to sync
+        required: false
+        type: string
+      create_pr:
+        description: Open a pull request instead of committing directly to main
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: sync-sdk-docs
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: true
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6
+        with:
+          run_install: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+
+      - name: Install dependencies
+        env:
+          SKIP_INSTALL_SIMPLE_GIT_HOOKS: '1'
+        run: pnpm install --frozen-lockfile
+
+      - name: Update SDK documentation manifest
+        id: sync
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          INPUT_REVISION: ${{ github.event.inputs.revision || github.event.client_payload.revision }}
+        run: |
+          if [ -n "$INPUT_REVISION" ]; then
+            if ! [[ "$INPUT_REVISION" =~ ^[0-9a-fA-F]{40}$ ]]; then
+              echo "::error::Invalid revision SHA: $INPUT_REVISION"
+              exit 1
+            fi
+            pnpm sync:sdk:update -- --revision "$INPUT_REVISION"
+          else
+            pnpm sync:sdk:update
+          fi
+
+          if git diff --quiet docs/.vitepress/data/sdk-sources.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            short_sha="$(node -e "const m=JSON.parse(require('fs').readFileSync('docs/.vitepress/data/sdk-sources.json','utf8'));process.stdout.write(m.revision.slice(0,7))")"
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "short_sha=$short_sha" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Verify lint, typecheck, script tests, and VitePress build
+        if: steps.sync.outputs.changed == 'true'
+        run: pnpm check
+
+      - name: Commit directly to main
+        if: steps.sync.outputs.changed == 'true' && github.event.inputs.create_pr != 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/.vitepress/data/sdk-sources.json
+          git commit -m "docs(sdk): sync ylf documentation to ${{ steps.sync.outputs.short_sha }}"
+          git push origin HEAD:main
+
+      - name: Push branch and open pull request
+        if: steps.sync.outputs.changed == 'true' && github.event.inputs.create_pr == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          branch="chore/sync-sdk-docs"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$branch"
+          git add docs/.vitepress/data/sdk-sources.json
+          git commit -m "docs(sdk): sync ylf documentation to ${{ steps.sync.outputs.short_sha }}"
+          git push --force-with-lease origin "$branch"
+
+          if gh pr list --head "$branch" --state open --json number --jq '.[0].number' | grep -q .; then
+            gh pr edit "$branch" --title "docs(sdk): sync ylf documentation to ${{ steps.sync.outputs.short_sha }}"
+          else
+            gh pr create \
+              --head "$branch" \
+              --base main \
+              --title "docs(sdk): sync ylf documentation to ${{ steps.sync.outputs.short_sha }}" \
+              --body "Sync SDK guides from YunLeFun/ylf revision \`${{ steps.sync.outputs.short_sha }}\`."
+          fi

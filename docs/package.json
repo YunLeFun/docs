@@ -4,8 +4,11 @@
   "private": true,
   "description": "YunLeFun public developer documentation",
   "scripts": {
-    "docs:dev": "vitepress dev",
-    "docs:build": "vitepress build",
+    "sync:sdk": "node scripts/sync-sdk-docs.mjs",
+    "sync:sdk:update": "node scripts/sync-sdk-docs.mjs --update",
+    "sync:sdk:check": "node scripts/sync-sdk-docs.mjs --check",
+    "docs:dev": "node scripts/sync-sdk-docs.mjs && vitepress dev",
+    "docs:build": "node scripts/sync-sdk-docs.mjs && vitepress build",
     "docs:preview": "vitepress preview"
   },
   "devDependencies": {

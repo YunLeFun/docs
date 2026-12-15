@@ -1,0 +1,25 @@
+{
+  "repository": "YunLeFun/ylf",
+  "branch": "main",
+  "revision": "c78b8f54a13781f63bf4487c8da419b4aa937c7f",
+  "documents": [
+    {
+      "sourcePath": "docs/guide/apple-recommendations.md",
+      "targetPath": "sdk/support/recommendations.md",
+      "route": "/sdk/support/recommendations",
+      "title": "推荐作品接入与目录维护",
+      "description": "在 iOS 与 macOS 的「关于」页使用 YunleSupportUI 展示云乐坊推荐作品，并维护远程推荐目录。",
+      "updatedAt": "2026-12-15T08:35:12.131Z",
+      "sha256": "0843b885244fe5e229d152bf644ec7f7465d6e995e96960ab3963d47bf248919"
+    },
+    {
+      "sourcePath": "docs/guide/native-support.md",
+      "targetPath": "sdk/support/native-support.md",
+      "route": "/sdk/support/native-support",
+      "title": "原生支持中心接入",
+      "description": "在原生 App 中接入云乐坊统一支持中心容器、网页反馈、工单和帮助。",
+      "updatedAt": "2026-12-15T08:35:14.560Z",
+      "sha256": "393e48312694cdcf7431097d4b10b76e953c0bd81639b862efc02e0b65cbf968"
+    }
+  ]
+}

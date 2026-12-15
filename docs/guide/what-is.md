@@ -18,6 +18,7 @@
 | 统一登录 | 已登记的第一方客户端按登记方式接入 | [统一登录 SDK](/account/auth) · [SSO](/account/sso) |
 | 云币与会员 | 已接入应用共用账户事实，具体权益由各应用定义 | [账户约定](/account/payment) |
 | 原生 JSAPI | 在支持的 App 容器中按能力与来源授权调用 | [JSAPI](/app/jsapi) |
+| 公共 SDK 与原生支持组件 | 跨端登录、会话与 Apple 支持中心 / 推荐作品组件（源码维护于 `YunLeFun/ylf`） | [SDK 概览](/sdk/) |
 
 开发者套餐、在线 IDE、自助部署平台当前没有开放计划。接入状态以[官网应用生态](https://www.yunle.fun/developer)和实际入口为准，本站不承诺开放时间。
 

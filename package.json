@@ -9,12 +9,15 @@
   },
   "scripts": {
     "build": "pnpm docs:build",
-    "check": "pnpm lint && pnpm typecheck && pnpm docs:build",
+    "check": "pnpm lint && pnpm typecheck && pnpm test:scripts && pnpm docs:build",
     "dev": "pnpm docs:dev",
     "lint": "eslint --cache .",
     "docs:dev": "pnpm -C docs run docs:dev",
     "docs:build": "pnpm -C docs run docs:build",
     "docs:preview": "pnpm -C docs run docs:preview",
+    "sync:sdk": "pnpm -C docs run sync:sdk",
+    "sync:sdk:update": "pnpm -C docs run sync:sdk:update",
+    "test:scripts": "node --test docs/scripts/*.test.mjs",
     "typecheck": "tsc --noEmit",
     "prepare": "simple-git-hooks",
     "brand:icons": "node docs/scripts/generate-brand-icons.mjs"

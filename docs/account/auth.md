@@ -1,6 +1,6 @@
 # 统一登录 SDK
 
-已在[云乐坊认证中心](https://auth.yunle.fun/v1/auth/clients)登记的第一方 Web、iOS、macOS 和 Android 应用，可用 OAuth 2.0 授权码和 PKCE（S256）登录。同一用户可以复用浏览器里的登录状态，每个应用单独获得授权。
+已在[云乐坊认证中心](https://auth.yunle.fun/v1/auth/clients)登记的第一方 Web、iOS、macOS 和 Android 应用，可用 OAuth 2.0 授权码和 PKCE（S256）登录。同一用户可以复用浏览器里的登录状态，每个应用单独获得授权。各公共 SDK 汇总见 [SDK 概览](/sdk/)。
 
 如果应用已使用 `@yunlefun/sso` 的 `identity:bootstrap` 或宿主 JSAPI 授权，请按 [SSO 接入指南](/account/sso)处理。两套流程的授权码和回调不能混用。
 

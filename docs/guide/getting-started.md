@@ -23,6 +23,14 @@
 
 如还需要云币与会员能力，先确认[账户接入边界](/account/payment)。登录成功不会自动授予扣费、应用管理或原生授信权限。
 
+## 接入原生支持中心与推荐作品
+
+iOS 16 和 macOS 13 及以上原生应用可通过 `YunleSupportUI` 展示共享推荐作品列表并嵌入统一支持中心：
+
+- 查看所有公共 SDK 入口与能力边界：[SDK 概览](/sdk/)。
+- 在「关于」页展示推荐作品并维护目录：[推荐作品接入与目录维护](/sdk/support/recommendations)。
+- 接入反馈、工单和帮助容器：[原生支持中心接入](/sdk/support/native-support)。
+
 ## 修改本文档
 
 本地启动、检查和贡献约定统一见[文档维护](/guide/configuration)。
