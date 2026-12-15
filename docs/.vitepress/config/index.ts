@@ -42,7 +42,10 @@ const SDK_GUIDES: DefaultTheme.NavItemWithLink[] = [
 ]
 
 const sdkUpdatedAtByPath = new Map<string, number>(
-  sdkSources.documents.map(doc => [doc.targetPath, Date.parse(doc.updatedAt)]),
+  sdkSources.documents.map(doc => [
+    doc.targetPath,
+    Date.parse(doc.updatedAt),
+  ]),
 )
 
 const vpConfig = getVitepressConfig({
@@ -56,7 +59,14 @@ export default defineConfig(withYunlefun({
   description: '云乐坊应用接入文档：个人工坊、公开目录、第一方 SSO、账户约定与原生 JSAPI。',
   lang: 'zh-CN',
   markdown: {
-    languages: ['js', 'jsx', 'ts', 'tsx', 'swift', 'yaml'],
+    languages: [
+      'js',
+      'jsx',
+      'ts',
+      'tsx',
+      'swift',
+      'yaml',
+    ],
     config: (md) => {
       md.use(groupIconMdPlugin)
       md.use(yunlefunMarkdown)
@@ -165,17 +175,58 @@ export default defineConfig(withYunlefun({
   },
 
   head: [
-    ['link', { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' }],
-    ['link', { rel: 'icon', href: '/favicon-32.png', type: 'image/png', sizes: '32x32' }],
-    ['link', { rel: 'apple-touch-icon', href: '/apple-touch-icon.png', sizes: '180x180' }],
-    ['link', { rel: 'manifest', href: '/site.webmanifest' }],
-    ['link', { rel: 'mask-icon', href: '/brand/brand-mark.svg', color: '#2563EB' }],
-    ['meta', { name: 'theme-color', content: '#0B1220' }],
-    ['meta', { name: 'author', content: 'YunLeFun' }],
-    ['meta', { property: 'og:title', content: '云乐坊开发者文档' }],
-    ['meta', { property: 'og:description', content: '个人工坊、公开目录、第一方 SSO、账户约定与原生 JSAPI。' }],
-    ['meta', { property: 'og:image', content: 'https://docs.yunle.fun/og-default.png' }],
-    ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
-    ['meta', { name: 'viewport', content: 'width=device-width, initial-scale=1.0, viewport-fit=cover' }],
+    [
+      'link',
+      { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
+    ],
+    [
+      'link',
+      {
+        rel: 'icon',
+        href: '/favicon-32.png',
+        type: 'image/png',
+        sizes: '32x32',
+      },
+    ],
+    [
+      'link',
+      { rel: 'apple-touch-icon', href: '/apple-touch-icon.png', sizes: '180x180' },
+    ],
+    [
+      'link',
+      { rel: 'manifest', href: '/site.webmanifest' },
+    ],
+    [
+      'link',
+      { rel: 'mask-icon', href: '/brand/brand-mark.svg', color: '#2563EB' },
+    ],
+    [
+      'meta',
+      { name: 'theme-color', content: '#0B1220' },
+    ],
+    [
+      'meta',
+      { name: 'author', content: 'YunLeFun' },
+    ],
+    [
+      'meta',
+      { property: 'og:title', content: '云乐坊开发者文档' },
+    ],
+    [
+      'meta',
+      { property: 'og:description', content: '个人工坊、公开目录、第一方 SSO、账户约定与原生 JSAPI。' },
+    ],
+    [
+      'meta',
+      { property: 'og:image', content: 'https://docs.yunle.fun/og-default.png' },
+    ],
+    [
+      'meta',
+      { name: 'twitter:card', content: 'summary_large_image' },
+    ],
+    [
+      'meta',
+      { name: 'viewport', content: 'width=device-width, initial-scale=1.0, viewport-fit=cover' },
+    ],
   ],
 }))

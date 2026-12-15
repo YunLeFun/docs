@@ -10,7 +10,7 @@
 
 ## 开发
 
-使用 Node.js 24（见 [`.node-version`](./.node-version)）和 pnpm 10.34.6（见 [`package.json`](./package.json)）。本仓库是文档站工作区，`private: true` 用于防止误发布 npm 包，不影响仓库开源。
+使用 Node.js 24（见 [`.node-version`](./.node-version)）和 pnpm 12.29.0（见 [`package.json`](./package.json)）。本仓库是文档站工作区，`private: true` 用于防止误发布 npm 包，不影响仓库开源。
 
 ```bash
 git clone https://github.com/YunLeFun/docs.git

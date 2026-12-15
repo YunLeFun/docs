@@ -119,7 +119,9 @@ export function resolveRelativeTarget({
   if (isImage)
     return `https://raw.githubusercontent.com/${repository}/${revision}/${normalized}${suffix}`
 
-  const kind = path.posix.basename(normalized).includes('.') ? 'blob' : 'tree'
+  const kind = path.posix.basename(normalized).includes('.')
+    ? 'blob'
+    : 'tree'
   return `https://github.com/${repository}/${kind}/${branch}/${normalized}${suffix}`
 }
 
@@ -166,7 +168,9 @@ function rewriteInlineLine(line, context) {
 
     const isImage = line[i] === '!' && line[i + 1] === '['
     if (isImage || line[i] === '[') {
-      const labelStart = isImage ? i + 2 : i + 1
+      const labelStart = isImage
+        ? i + 2
+        : i + 1
       let labelEnd = -1
       for (let j = labelStart; j < line.length; j += 1) {
         if (line[j] === '\\') {
@@ -307,7 +311,13 @@ export function renderSyncedDocument({
     const after = lines.slice(h1Index + 1)
     while (after.length > 0 && after[0].trim() === '')
       after.shift()
-    bodyWithBanner = [...before, '', sourceBanner, '', ...after].join('\n')
+    bodyWithBanner = [
+      ...before,
+      '',
+      sourceBanner,
+      '',
+      ...after,
+    ].join('\n')
   }
   else {
     bodyWithBanner = `${sourceBanner}\n\n${rewrittenBody}`
@@ -370,7 +380,9 @@ async function fetchRemoteSource(repository, revision, sourcePath) {
       return await fetchTextWithRetry(url)
     }
     catch (error) {
-      errors.push(error instanceof Error ? error.message : String(error))
+      errors.push(error instanceof Error
+        ? error.message
+        : String(error))
     }
   }
   throw new Error(`Failed to fetch ${repository}@${revision}:${sourcePath}:\n  - ${errors.join('\n  - ')}`)
@@ -613,7 +625,9 @@ async function run() {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   run().catch((error) => {
-    process.stderr.write(`${error instanceof Error ? error.stack || error.message : String(error)}\n`)
+    process.stderr.write(`${error instanceof Error
+      ? error.stack || error.message
+      : String(error)}\n`)
     process.exitCode = 1
   })
 }

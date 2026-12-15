@@ -8,8 +8,14 @@ import {
 } from './sync-sdk-docs.mjs'
 
 const ROUTE_MAP = new Map([
-  ['docs/guide/apple-recommendations.md', { route: '/sdk/support/recommendations' }],
-  ['docs/guide/native-support.md', { route: '/sdk/support/native-support' }],
+  [
+    'docs/guide/apple-recommendations.md',
+    { route: '/sdk/support/recommendations' },
+  ],
+  [
+    'docs/guide/native-support.md',
+    { route: '/sdk/support/native-support' },
+  ],
 ])
 
 const BASE_CONTEXT = {
