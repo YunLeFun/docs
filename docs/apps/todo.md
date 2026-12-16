@@ -1,10 +1,21 @@
 # 云待办同步 API
 
-云待办提供基于 HTTP + JSON 的增量同步、幂等变更与批量迁移接口，所有接入客户端通过[云乐坊统一认证中心](/account/auth)换取短效 `at+jwt` 资源令牌，并按服务端签发的主体 UID 隔离本地数据分区。
+云待办提供基于 HTTP + JSON 的增量同步、幂等变更与批量迁移接口，官方服务的客户端通过[云乐坊统一认证中心](/account/auth)换取短效 `at+jwt` 资源令牌，并按服务端签发的主体 UID 隔离本地数据分区。
 
 ::: info 当前阶段
-在线云同步当前仅面向已登记的第一方客户端（`todo-web`、`todo-android`、`todo-ios`、`augma-todo-macos`、`life-todo-ios`），第三方应用自助注册尚未开放。个人或家庭如需独立托管实例，可直接使用开源仓库自建部署。
+在线云同步当前仅面向已登记的第一方客户端（`todo-web`、`todo-android`、`todo-ios`、`todo-macos`、`todo-windows`、`augma-todo-macos`、`life-todo-ios`），第三方应用自助注册尚未开放。个人或家庭如需独立托管实例，可直接使用开源仓库自建部署。
 :::
+
+## 下载与连接自建服务
+
+从[云待办官网](https://www.yunle.fun/apps/todo)选择设备对应的版本。Android 安装签名 APK，macOS 打开通用 DMG 后将 YunTodo 拖入「应用程序」，Windows 按处理器选择 x64 或 ARM64 ZIP，完整解压后运行 YunTodo.exe。iOS 通过 TestFlight 安装，外测版本以 Apple 审核进度为准。
+
+1. 管理员按[自建部署指南](https://github.com/YunLeFun/todo/blob/main/docs/self-hosting.md)启动 Docker 单域名实例。将 `PUBLIC_ORIGIN` 设为设备可访问且证书受信任的 HTTPS 地址，保留默认 OAuth 客户端和回调。
+2. 用浏览器直接打开自建实例，在账号菜单点击「复制同步服务地址」。仅连接可信实例，地址形如 `https://todo.example.com`，可带端口，不含路径。
+3. Android、iOS 和 macOS 在账号与同步设置中打开「同步服务」，粘贴地址并选择「检查并保存」，完全退出应用后重新打开。Android 若仍显示旧地址，可在系统应用信息中停止应用再打开。Windows 在「设置与数据管理」中选择「检查并切换」，立即生效。
+4. 核对当前服务后登录该实例的账号。各实例数据独立保留，切换不会自动迁移待办。需要返回时选择「恢复默认服务」并按同样方式生效。
+
+若检查失败，请确认 `/health` 直接返回 `{"ok":true,"mode":"self-hosted"}`。移动端和 macOS 的快速接入要求认证、同步、资源和网页使用相同 HTTPS 地址。下文示例使用官方服务的域名和资源标识。
 
 ## 服务入口与在线规范
 
