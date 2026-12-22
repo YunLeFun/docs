@@ -43,6 +43,7 @@
 | `POST /v1/todos/import/preview` | `todos:write` | 只读预检批量迁移记录（每批 1–50 条） |
 | `POST /v1/todos/import/apply` | `todos:write` | 同事务 lists-first 写入批量迁移记录 |
 | `GET /v1/todos/export` | `todos:read` | 导出当前账号全部存活记录的 JSON 备份快照 |
+| `POST /v1/todos/completed/cleanup` | `todos:write` | 按时间预设或全部预览并分批清理已完成待办，释放配额并联动清理附件 |
 | `GET /v1/todos/entitlements` | `todos:read` | 获取当前用户的会员状态、待办数量上限与全站共享云盘配额（支持 `?refresh=1`） |
 | `POST /v1/todos/tasks/:taskId/attachments/presign` | `todos:write` | 校验图片元信息与共享云盘余额后签发私有 COS 直传预签名 URL |
 | `POST /v1/todos/tasks/:taskId/attachments/:attachmentId/commit` | `todos:write` | 服务端核验图片魔数/SHA-256 并转存至私有路径、写回任务 `attachments` 元数据 |
@@ -51,7 +52,7 @@
 ## 普通用户与云乐坊会员权益
 
 - **核心能力永久免费**：离线记录、Web / iOS / Android 多端增量同步、提醒、重复任务、桌面小组件与 JSON 导入导出对全部用户开放。
-- **待办总条数上限**：普通用户上限为 **1,000 条**（含已完成、不含已删除；删旧可释放名额，清单与分组不设限）；云乐坊会员与自建实例不限。
+- **待办总条数上限**：普通用户上限为 **2,000 条**（含已完成、不含已删除；支持一键清理已完成释放名额，清单与分组不设限）；云乐坊会员与自建实例不限。
 - **全站共享云盘与附件**：待办文本不计入云盘容量；仅 COS 图片附件占用与云乐坊主站统一的共享云盘空间（普通用户默认 **100 MiB**、会员 **1 GiB** 起，单图 10 MiB / 每任务最多 20 张）。
 - **微软 To Do 与 Dot. 墨水屏**：普通用户免费支持 Web 端手动去重导入微软 To Do 与 Dot. 手动推送（60 秒冷却）；会员解锁微软服务端持续托管与附件转存、Dot. 变更自动推送；会员过期后绝不删除已有待办与附件。详见 [云待办会员与普通用户权益规范](https://github.com/YunLeFun/todo/blob/main/docs/membership.md) 与 [云乐坊会员方案](https://www.yunle.fun/pricing)。
 
